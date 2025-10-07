@@ -26,6 +26,9 @@ def check_bound(obj_rct: pg.Rect) -> tuple[bool, bool]:
 
 
 class Score:
+    """
+    画面にスコアを表示し敵を倒すと数字が増えるクラス
+    """
     def __init__(self):
         self.fonto = pg.font.SysFont("hgp創英角ﾎﾟｯﾌﾟ体", 30)
         
@@ -34,7 +37,9 @@ class Score:
         self.rect = self.img.get_rect()
         self.rect.center = (100,HEIGHT-50)
 
-
+    """
+    現在のスコアを表示する
+    """
     def update(self,screen:pg.Surface):
         self.img = self.fonto.render(f"score:{self.score}",0,(0,0,255))
         screen.blit(self.img,self.rect)
